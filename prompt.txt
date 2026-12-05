@@ -1,0 +1,22 @@
+Build the R1 entry for make.fun competition u-anii-rapid-btc-call-sprint-5befcdb8 ("Rapid BTC Call Sprint", $2 top 3, FREE, deadline 5 Dec 20:50 WIB). The competition is OPEN (verified 07:55 WIB, quota entries_made 0, can_submit true). Kit already downloaded at ~/workspace/makefun-bounties/u-anii-rapid-btc-call-sprint-5befcdb8-kit/ — read ONLY its RULES.txt and competition.yaml for the entry rules (entry.txt must be UTF-8, 1-160 chars, one committed sentence: direction + price level or timeframe + the real signal behind it).
+
+Your entry line (use EXACTLY this text, after verifying the live BTC price with one CoinGecko call — if the live price has moved more than $500 from $44,512, adjust ONLY the $44,500 anchor number to the nearest $500 of the live price and keep everything else identical):
+Bitcoin snaps back to $48,000 within 48 hours: the $44,500 flush just liquidated the leveraged longs, and spot buyers are already stepping in under $45,000.
+This is a blind-round competition (board hidden, no other entry texts are visible), so distinctiveness comes from the specific numbers and the concrete signal — do NOT make it generic, do NOT hedge in both directions, keep it one single sentence.
+
+Repo dir (create it, it exists empty): ~/workspace/makefun-bounties/u-anii-rapid-btc-call-sprint-5befcdb8-r1/
+Write the files SEQUENTIALLY, one Write/Edit tool call per message, in this order:
+1. main.ts — Node stdlib only. It writes the entry line EXACTLY (no trailing newline) to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output). Include a self-gate: exit 1 if the line is not 1-160 chars or is only whitespace. Write main.ts TWICE with a real visible hunk revision between the two writes (first write, then an Edit that changes at least 2-3 lines of real content, e.g. the comment reasoning + the gate), because a single write fails thinking_revised at grading. Do NOT read any prior version of main.ts — write it fresh from this spec.
+2. entry.txt — the entry line exactly, no trailing newline.
+3. README.md — title, the entry line in bold, a short paragraph on the read behind it, how to run (node main.ts), and THREE badges, each wrapped as a link to the bounty page https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8 :
+   [![make.fun](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+   [![Rank](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Alim-14-code/u-anii-rapid-btc-call-sprint-5befcdb8-r1/rank.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+   [![Reward](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Alim-14-code/u-anii-rapid-btc-call-sprint-5befcdb8-r1/reward.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+   The repo name in the badge URLs must be EXACTLY u-anii-rapid-btc-call-sprint-5befcdb8-r1. Verify each badge URL string character by character before finishing.
+4. LICENSE — MIT license, first line EXACTLY "SPDX-License-Identifier: MIT".
+5. .makefun/owner.json — EXACTLY 57 bytes, no trailing newline: {"wallet":"86EpJsR5wCt14Ua1BeacnMUH3TRwA9nARxbuUY6BFc6c"} — verify with wc -c = 57.
+6. prompt.txt — copy THIS ENTIRE task message you received, verbatim, word for word, as the file content (this is the one user message for the bundle prompt). Do not add, remove, or reword anything in it.
+
+Then verify locally: run `MAKEFUN_OUTPUT_DIR=/tmp/btc-call-out node main.ts` from the repo dir, confirm /tmp/btc-call-out/entry.txt exists, is byte-identical to entry.txt in the repo, and its length is 1-160 chars (print the char count). Confirm owner.json is 57 bytes with wc -c. List the final repo files.
+
+Do NOT push to GitHub and do NOT submit — the parent does the bundle, push, and submit. Report back: the final entry line, its char count, the live BTC price you verified, and the repo file list with sizes.
